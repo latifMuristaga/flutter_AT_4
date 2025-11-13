@@ -23,6 +23,8 @@ class _MyWidgetState extends State<MyWidget> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text("La valeur du compteur est : $compteur"),
+
+              // --- BOUTON INCRÉMENTER ---
               ElevatedButton(
                 onPressed: () {
                   setState(() {
@@ -30,6 +32,48 @@ class _MyWidgetState extends State<MyWidget> {
                   });
                 },
                 child: Text("Incrémenter"),
+              ),
+
+              SizedBox(height: 20),
+
+              // --- ROW AVEC LES 3 BOUTONS ---
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // bouton -
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur--;
+                      });
+                    },
+                    child: Text("-"),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  // bouton reset
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur = 0;
+                      });
+                    },
+                    child: Text("Réinitialiser"),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  // bouton +
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    },
+                    child: Text("+"),
+                  ),
+                ],
               ),
             ],
           ),
